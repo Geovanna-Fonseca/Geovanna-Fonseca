@@ -1,0 +1,243 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+// Classe Funcionario
+class Funcionario {
+
+    int matricula;
+    String nome;
+    int tipo;
+
+    // Funcionário comissionado
+    double vendas;
+    double percentual;
+
+    // Funcionário produção
+    int quantidade;
+    double valorPeca;
+
+    static final double SALARIO_BASE = 2000.0;
+
+    // Método para calcular adicionais
+    public double calcularExtra() {
+
+        if (tipo == 2) {
+
+            return (vendas * percentual) / 100;
+        }
+
+        else if (tipo == 3) {
+
+            return quantidade * valorPeca;
+        }
+
+        return 0;
+    }
+
+    // Método para calcular salário final
+    public double calcularSalarioFinal() {
+
+        return SALARIO_BASE + calcularExtra();
+    }
+
+    // Método para exibir dados
+    public void exibirDados() {
+
+        System.out.println("\n----------------------");
+
+        System.out.println("Nome: " + nome);
+        System.out.println("Matrícula: " + matricula);
+
+        if (tipo == 1) {
+
+            System.out.println("Tipo: Funcionário Padrão");
+        }
+
+        else if (tipo == 2) {
+
+            System.out.println("Tipo: Funcionário Comissionado");
+            System.out.println("Comissão: R$ " + calcularExtra());
+        }
+
+        else if (tipo == 3) {
+
+            System.out.println("Tipo: Funcionário Produção");
+            System.out.println("Bônus Produção: R$ " + calcularExtra());
+        }
+
+        System.out.println("Salário Base: R$ " + SALARIO_BASE);
+        System.out.println("Salário Final: R$ " + calcularSalarioFinal());
+    }
+}
+
+// Classe principal
+public class Main {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        ArrayList<Funcionario> funcionarios = new ArrayList<>();
+
+        int opcao;
+
+        do {
+
+            System.out.println("\n===== MENU =====");
+
+            System.out.println("1 - Cadastrar Funcionário Padrão");
+            System.out.println("2 - Cadastrar Funcionário Comissionado");
+            System.out.println("3 - Cadastrar Funcionário Produção");
+            System.out.println("4 - Gerar Folha de Pagamento");
+            System.out.println("0 - Sair");
+
+            System.out.print("Escolha uma opção: ");
+            opcao = sc.nextInt();
+            sc.nextLine(); // limpa buffer
+
+            switch (opcao) {
+
+                // FUNCIONÁRIO PADRÃO
+                case 1:
+
+                    Funcionario f1 = new Funcionario();
+
+                    f1.tipo = 1;
+
+                    System.out.print("Nome: ");
+                    f1.nome = sc.nextLine();
+
+                    System.out.print("Matrícula: ");
+                    f1.matricula = sc.nextInt();
+                    sc.nextLine();
+
+                    funcionarios.add(f1);
+
+                    System.out.println("Funcionário cadastrado!");
+
+                    break;
+
+                // FUNCIONÁRIO COMISSIONADO
+                case 2:
+
+                    Funcionario f2 = new Funcionario();
+
+                    f2.tipo = 2;
+
+                    System.out.print("Nome: ");
+                    f2.nome = sc.nextLine();
+
+                    System.out.print("Matrícula: ");
+                    f2.matricula = sc.nextInt();
+                    sc.nextLine();
+
+                    do {
+
+                        System.out.print("Valor de vendas: ");
+                        f2.vendas = sc.nextDouble();
+
+                        if (f2.vendas < 0) {
+
+                            System.out.println("Valor inválido!");
+                        }
+
+                    } while (f2.vendas < 0);
+
+                    do {
+
+                        System.out.print("Percentual de comissão: ");
+                        f2.percentual = sc.nextDouble();
+
+                        if (f2.percentual < 0) {
+
+                            System.out.println("Valor inválido!");
+                        }
+
+                    } while (f2.percentual < 0);
+
+                    sc.nextLine();
+
+                    funcionarios.add(f2);
+
+                    System.out.println("Funcionário cadastrado!");
+
+                    break;
+
+                // FUNCIONÁRIO PRODUÇÃO
+                case 3:
+
+                    Funcionario f3 = new Funcionario();
+
+                    f3.tipo = 3;
+
+                    System.out.print("Nome: ");
+                    f3.nome = sc.nextLine();
+
+                    System.out.print("Matrícula: ");
+                    f3.matricula = sc.nextInt();
+                    sc.nextLine();
+
+                    do {
+
+                        System.out.print("Quantidade de peças: ");
+                        f3.quantidade = sc.nextInt();
+
+                        if (f3.quantidade < 0) {
+
+                            System.out.println("Valor inválido!");
+                        }
+
+                    } while (f3.quantidade < 0);
+
+                    do {
+
+                        System.out.print("Valor por peça: ");
+                        f3.valorPeca = sc.nextDouble();
+
+                        if (f3.valorPeca < 0) {
+
+                            System.out.println("Valor inválido!");
+                        }
+
+                    } while (f3.valorPeca < 0);
+
+                    sc.nextLine();
+
+                    funcionarios.add(f3);
+
+                    System.out.println("Funcionário cadastrado!");
+
+                    break;
+
+                // GERAR FOLHA
+                case 4:
+
+                    System.out.println("\n===== FOLHA DE PAGAMENTO =====");
+
+                    System.out.println("Total de funcionários: "
+                            + funcionarios.size());
+
+                    for (Funcionario f : funcionarios) {
+
+                        f.exibirDados();
+                    }
+
+                    break;
+
+                // SAIR
+                case 0:
+
+                    System.out.println("Encerrando programa...");
+
+                    break;
+
+                default:
+
+                    System.out.println("Opção inválida!");
+            }
+
+        } while (opcao != 0);
+
+        sc.close();
+    }
+}
